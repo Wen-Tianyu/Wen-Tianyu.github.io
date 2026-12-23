@@ -11,11 +11,13 @@ redirect_from:
 
 ## A little about me
 
-I spent the first 18 years of my life in my hometown of Xinxiang, Henan, China. I now live in San Jose, California. I absolutely love [red pandas](https://en.wikipedia.org/wiki/Red_panda).
+I spent the first 18 years of my life in Xinxiang, Henan, China. I then spent four years in [Beijing](/travel/beijing/), a city I fell in love with and still hold close to my heart. These days, I live in San Jose, California.
 
-Music is a big part of my life. My favourite singers are Lala Hsu, Faye Wong, Na Ying and Sandy Lam. I also enjoy American pop and recently started collecting vinyl.
+Music is a big part of my life. My favourite singers are Lala Hsu, Faye Wong, Na Ying and Sandy Lam, and I also enjoy American pop. Over the years, I’ve built up quite a collection of vinyl records and movies on disc. Every now and then, I’ll pull one off the shelf and put on a record or settle in for a movie.
 
-I am also a forever badminton rookie and a broken writer. Some of my writing is on the [blog](/year-archive/), and photos from my trips are on the [travel map](/travel/).
+I love swimming and playing badminton, and I go hiking occasionally. And as you might have guessed from the little fellow in the banner, I absolutely love [red pandas](https://en.wikipedia.org/wiki/Red_panda).
+
+You can find some of my writing on the [blog](/year-archive/) and photos from my trips on the [travel map](/travel/).
 
 ## Work & research
 
