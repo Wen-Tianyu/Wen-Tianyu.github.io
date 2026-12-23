@@ -26,7 +26,13 @@ author:
   avatar           : "portrait.webp"
   name             : "Tianyu Wen (文天宇)"
   pronouns         : # example: "she/her"  
-  bio              : "ML Engineer @ TikTok · PKU & UIUC alum · Graph learning · Red panda lover"
+  bio              : "Machine Learning Engineer at TikTok working on e-commerce recommendation systems. Alumnus of Peking University and the University of Illinois Urbana-Champaign. Red panda lover."
+  profile_items:
+    - title: "MLE at TikTok"
+      details: ["E-commerce recommendation systems"]
+    - title: "Alumnus of"
+      details: ["Peking University", "University of Illinois Urbana-Champaign"]
+    - title: "Red panda lover"
   location         : "San Jose, CA"
   employer         : "TikTok"
   uri              : # URL

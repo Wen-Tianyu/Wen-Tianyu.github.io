@@ -17,7 +17,18 @@
   <div class="author__content">
     <h3 class="author__name">{{ author.name }}</h3>
     {% if author.pronouns %}<p class="author__pronouns">{{ author.pronouns }}</p>{% endif %}
-    {% if author.bio %}<p class="author__bio">{{ author.bio }}</p>{% endif %}
+    {% if author.profile_items %}
+      <ul class="author__bio">
+        {% for item in author.profile_items %}
+          <li>
+            <strong>{{ item.title | escape }}</strong>
+            {% for detail in item.details %}<span>{{ detail | escape }}</span>{% endfor %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% elsif author.bio %}
+      <p class="author__bio">{{ author.bio | escape }}</p>
+    {% endif %}
   </div>
 
   <div class="author__urls-wrapper">
@@ -27,7 +38,9 @@
         <li class="author__desktop"><i class="fas fa-fw fa-location-dot icon-pad-right" aria-hidden="true"></i>{{ author.location }}</li>
       {% endif %}
       {% if author.employer %}
+        {% unless author.bio contains author.employer %}
         <li class="author__desktop"><i class="fas fa-fw fa-building-columns icon-pad-right" aria-hidden="true"></i>{{ author.employer }}</li>
+        {% endunless %}
       {% endif %}
       {% if author.uri %}
         <li><a href="{{ author.uri }}"><i class="fas fa-fw fa-link icon-pad-right" aria-hidden="true"></i>{{ site.data.ui-text[site.locale].website_label | default: "Website" }}</a></li>
