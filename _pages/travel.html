@@ -27,23 +27,24 @@ redirect_from:
 
 {% for c in site.data.travel %}
 <h2 class="travel-country">{{ c.flag }} {{ c.country }}</h2>
-{% for r in c.regions %}
-<h3 class="travel-region">{{ r.name }}</h3>
 <div class="travel-grid">
+  {% for r in c.regions %}
   {% for city in r.cities %}{% if city.page %}
     {% assign t = site.travel | where: "slug", city.page | first %}
     <a class="travel-card" href="{{ base_path }}{{ t.url }}">
       <div class="travel-card__img" style="background-image:url('{{ base_path }}{{ t.cover }}')"></div>
       <div class="travel-card__body">
         <div class="travel-card__title">{{ city.name }}</div>
-        <div class="travel-card__meta"><i class="fas fa-camera"></i> {{ t.photos }} photos</div>
+        <div class="travel-card__meta">{{ r.name }} · {{ t.photos }} photos</div>
       </div>
     </a>
   {% endif %}{% endfor %}
+  {% endfor %}
 </div>
+{% for r in c.regions %}
 {% assign plain = r.cities | where_exp: "x", "x.page == nil" %}
 {% if plain.size > 0 %}
-<div class="chips chips--muted">{% for city in plain %}<span class="chip">{{ city.name }}</span>{% endfor %}</div>
+<div class="visited"><strong>{{ r.name }}</strong> {% for city in plain %}{{ city.name }}{% unless forloop.last %}, {% endunless %}{% endfor %}</div>
 {% endif %}
 {% endfor %}
 {% endfor %}
@@ -51,13 +52,18 @@ redirect_from:
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
   (function () {
+    if (!window.L) {
+      document.getElementById('travel-map').hidden = true;
+      document.querySelector('.map-legend').hidden = true;
+      return;
+    }
     var places = [
       {% for c in site.data.travel %}{% for r in c.regions %}{% for city in r.cities %}
       {% if city.page %}{% assign t = site.travel | where: "slug", city.page | first %}{% endif %}
       { name: {{ city.name | jsonify }}, lat: {{ city.lat }}, lng: {{ city.lng }}, url: {% if city.page %}{{ t.url | prepend: base_path | jsonify }}{% else %}null{% endif %} },
       {% endfor %}{% endfor %}{% endfor %}
     ];
-    var map = L.map('travel-map', { scrollWheelZoom: false }).setView([35, 0], 2);
+    var map = L.map('travel-map', { scrollWheelZoom: false, zoomSnap: 0.25 }).setView([35, 0], 2);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       maxZoom: 18
@@ -69,12 +75,17 @@ redirect_from:
       var m = L.circleMarker([p.lat, lng], {
         radius: p.url ? 8 : 5,
         color: '#fff', weight: 1.5,
-        fillColor: p.url ? '#e8590c' : '#7a8288', fillOpacity: 0.95
+        fillColor: p.url ? '#167569' : '#7a8288', fillOpacity: 0.95
       }).addTo(map);
       m.bindTooltip(p.name);
+      if (!p.url) m.bindPopup(p.name);
       if (p.url) m.on('click', function () { window.location = p.url; });
       bounds.push([p.lat, lng]);
     });
-    map.fitBounds(bounds, { padding: [20, 20] });
+    function fitPlaces() {
+      map.fitBounds(bounds, { padding: [16, 16], animate: false });
+    }
+    fitPlaces();
+    map.on('resize', fitPlaces);
   })();
 </script>

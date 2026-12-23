@@ -1,0 +1,32 @@
+---
+layout: default
+---
+<main id="main" class="garden">
+  <header class="meadow">
+    <h1>{{ page.title }}</h1>
+    <p>Welcome to my little garden.<br>Here’s where I keep my stories and photos.</p>
+    <a href="#about">More about me ↓</a>
+  </header>
+  <div class="shelf">
+    <section class="journal">
+      <h2><a href="/year-archive/"><i class="fas fa-pen-nib" aria-hidden="true"></i> Latest stories <span>All posts →</span></a></h2>
+      {% for post in site.posts limit:3 %}
+        <a class="entry" href="{{ post.url | relative_url }}"><strong>{{ post.title }}</strong><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time></a>
+      {% endfor %}
+    </section>
+    <section class="postcards">
+      <h2><a href="/travel/"><i class="fas fa-camera" aria-hidden="true"></i> Postcards <span>Travel map →</span></a></h2>
+      <div class="prints">
+        {% assign picks = "monterey,beijing,sanfrancisco" | split: "," %}
+        {% for slug in picks %}
+          {% assign city = site.travel | where: "slug", slug | first %}
+          {% if city %}<a href="{{ city.url | relative_url }}"><img src="{{ city.cover | relative_url }}" alt="">{{ city.title | remove: " 北京" }}</a>{% endif %}
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+  <div id="about">
+    {% include sidebar.html %}
+    <div class="page__content">{{ content }}</div>
+  </div>
+</main>
