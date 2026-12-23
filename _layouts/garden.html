@@ -11,7 +11,7 @@ layout: default
     <section class="journal">
       <h2><a href="/year-archive/"><i class="fas fa-pen-nib" aria-hidden="true"></i> Latest stories <span>All posts →</span></a></h2>
       {% for post in site.posts limit:3 %}
-        <a class="entry" href="{{ post.url | relative_url }}"><strong>{{ post.title }}</strong><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time></a>
+        <a class="entry" href="{{ post.url | relative_url }}"><span>{{ post.title }}</span><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time></a>
       {% endfor %}
     </section>
     <section class="postcards">
