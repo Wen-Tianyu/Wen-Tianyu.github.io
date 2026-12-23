@@ -34,13 +34,3 @@ I am fluent in Python and C++ and work with PyTorch and TensorFlow. I enjoy lear
   <span class="chip">Computer Vision</span>
   <span class="chip">Data Mining</span>
 </div>
-
-## News
-
-<ul class="news">
-  <li><span class="news-date">2026.05</span><span>New blog posts: <a href="/posts/2026/05/from-a-to-m/">从A到M</a> and <a href="/posts/2026/05/in-the-cloud/">在云端</a>.</span></li>
-  <li><span class="news-date">2025.02</span><span>Joined <strong>TikTok</strong> as a full-time Machine Learning Engineer (E-commerce Recommendation).</span></li>
-  <li><span class="news-date">2024.12</span><span>Graduated from <strong>UIUC</strong> with an M.Eng. in Electrical and Computer Engineering.</span></li>
-  <li><span class="news-date">2024.05</span><span>Joined <strong>WeRide</strong> as a Software Engineer Intern on the Perception team.</span></li>
-  <li><span class="news-date">2023.05</span><span>Two papers on Graph Transformers accepted to <strong>KDD 2023</strong> and <strong>IJCAI 2023</strong>.</span></li>
-</ul>
