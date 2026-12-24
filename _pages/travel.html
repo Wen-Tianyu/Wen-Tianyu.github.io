@@ -10,43 +10,46 @@ redirect_from:
 
 {% include base_path %}
 
-{% assign n_cities = 0 %}{% assign n_regions = 0 %}
-{% for c in site.data.travel %}{% for r in c.regions %}{% assign n_regions = n_regions | plus: 1 %}{% assign n_cities = n_cities | plus: r.cities.size %}{% endfor %}{% endfor %}
+{% assign n_places = 0 %}
+{% assign n_parks = 0 %}
+{% for c in site.data.travel %}
+  {% for r in c.regions %}{% assign n_places = n_places | plus: r.cities.size %}{% endfor %}
+  {% assign n_parks = n_parks | plus: c.parks.size %}
+{% endfor %}
 {% assign n_photos = 0 %}{% for t in site.travel %}{% assign n_photos = n_photos | plus: t.photos %}{% endfor %}
 
 <div class="travel-stats">
   <div class="stat"><span class="stat-num">{{ site.data.travel.size }}</span><span class="stat-label">countries</span></div>
-  <div class="stat"><span class="stat-num">{{ n_regions }}</span><span class="stat-label">states / provinces</span></div>
-  <div class="stat"><span class="stat-num">{{ n_cities }}</span><span class="stat-label">cities</span></div>
+  <div class="stat"><span class="stat-num">{{ n_places }}</span><span class="stat-label">destinations</span></div>
+  <div class="stat"><span class="stat-num">{{ n_parks }}</span><span class="stat-label">national parks</span></div>
   <div class="stat"><span class="stat-num">{{ n_photos }}</span><span class="stat-label">photos</span></div>
 </div>
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <div id="travel-map" aria-label="Map of places I have visited"></div>
-<p class="map-legend"><span class="dot dot--page"></span> has a photo page &nbsp; <span class="dot dot--visited"></span> visited</p>
+<div class="map-legend">
+  <span><i class="dot dot--page"></i> Photo albums</span>
+  <span><i class="dot dot--visited"></i> Visited</span>
+  <span><i class="dot dot--park"></i> National parks</span>
+</div>
 
 {% for c in site.data.travel %}
 <h2 class="travel-country">{{ c.flag }} {{ c.country }}</h2>
 <div class="travel-grid">
   {% for r in c.regions %}
-  {% for city in r.cities %}{% if city.page %}
-    {% assign t = site.travel | where: "slug", city.page | first %}
-    <a class="travel-card" href="{{ base_path }}{{ t.url }}">
-      <div class="travel-card__img" style="background-image:url('{{ base_path }}{{ t.cover }}')"></div>
-      <div class="travel-card__body">
-        <div class="travel-card__title">{{ city.name }}</div>
-        <div class="travel-card__meta">{{ r.name }} · {{ t.photos }} photos</div>
-      </div>
-    </a>
-  {% endif %}{% endfor %}
+    {% for city in r.cities %}
+      {% include travel-card.html place=city region=r.name hide_label=r.hide_label %}
+    {% endfor %}
   {% endfor %}
 </div>
-{% for r in c.regions %}
-{% assign plain = r.cities | where_exp: "x", "x.page == nil" %}
-{% if plain.size > 0 %}
-<div class="visited"><strong>{{ r.name }}</strong> {% for city in plain %}{{ city.name }}{% unless forloop.last %}, {% endunless %}{% endfor %}</div>
+{% if c.parks.size > 0 %}
+<h3 class="park-heading"><i class="fas fa-tree" aria-hidden="true"></i> National Parks</h3>
+<div class="travel-grid">
+  {% for park in c.parks %}
+    {% include travel-card.html place=park region=park.state park=true %}
+  {% endfor %}
+</div>
 {% endif %}
-{% endfor %}
 {% endfor %}
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -57,25 +60,24 @@ redirect_from:
       document.querySelector('.map-legend').hidden = true;
       return;
     }
-    var places = [
-      {% for c in site.data.travel %}{% for r in c.regions %}{% for city in r.cities %}
-      {% if city.page %}{% assign t = site.travel | where: "slug", city.page | first %}{% endif %}
-      { name: {{ city.name | jsonify }}, lat: {{ city.lat }}, lng: {{ city.lng }}, url: {% if city.page %}{{ t.url | prepend: base_path | jsonify }}{% else %}null{% endif %} },
-      {% endfor %}{% endfor %}{% endfor %}
-    ];
     var map = L.map('travel-map', { scrollWheelZoom: false, zoomSnap: 0.25 }).setView([35, 0], 2);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       maxZoom: 18
     }).addTo(map);
     var bounds = [];
-    places.forEach(function (p) {
+    document.querySelectorAll('.travel-card').forEach(function (card) {
+      var p = {
+        name: card.querySelector('.travel-card__title').textContent,
+        lat: Number(card.dataset.lat), lng: Number(card.dataset.lng),
+        url: card.href, park: card.classList.contains('travel-card--park')
+      };
       /* Shift Asia west by 360° so the map is centred on the Pacific (US + China side by side) */
       var lng = p.lng > 60 ? p.lng - 360 : p.lng;
       var m = L.circleMarker([p.lat, lng], {
-        radius: p.url ? 8 : 5,
+        radius: p.url ? 8 : p.park ? 6 : 5,
         color: '#fff', weight: 1.5,
-        fillColor: p.url ? '#167569' : '#7a8288', fillOpacity: 0.95
+        fillColor: p.park ? '#9473bb' : p.url ? '#167569' : '#7a8288', fillOpacity: 0.95
       }).addTo(map);
       m.bindTooltip(p.name);
       if (!p.url) m.bindPopup(p.name);

@@ -1,0 +1,12 @@
+{% assign place = include.place %}
+{% assign album = nil %}
+{% if place.page %}{% assign album = site.travel | where: "slug", place.page | first %}{% endif %}
+{% if album %}<a href="{{ album.url | relative_url }}"{% else %}<div{% endif %}
+  class="travel-card{% if include.park %} travel-card--park{% endif %}"
+  data-lat="{{ place.lat }}" data-lng="{{ place.lng }}">
+  {% if album %}<img class="travel-card__img" loading="lazy" alt="" src="{{ album.cover | relative_url }}">{% endif %}
+  <div class="travel-card__body">
+    <div class="travel-card__title">{{ place.name | escape }}</div>
+    <div class="travel-card__meta">{% unless include.hide_label %}{{ include.region | escape }}{% endunless %}</div>
+  </div>
+{% if album %}</a>{% else %}</div>{% endif %}

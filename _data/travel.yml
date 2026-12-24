@@ -11,6 +11,10 @@
         - { name: "Santa Cruz", page: santacruz, lat: 36.9741, lng: -122.0308 }
         - { name: "Los Angeles", page: losangeles, lat: 34.0522, lng: -118.2437 }
         - { name: "Monterey", page: monterey, lat: 36.6002, lng: -121.8947 }
+        - { name: "Berkeley", lat: 37.8715, lng: -122.2730 }
+        - { name: "Morro Bay", lat: 35.3658, lng: -120.8499 }
+        - { name: "San Diego", lat: 32.7157, lng: -117.1611 }
+        - { name: "Santa Barbara", lat: 34.4208, lng: -119.6982 }
     - name: "Illinois"
       cities:
         - { name: "Chicago", page: chicago, lat: 41.8781, lng: -87.6298 }
@@ -24,6 +28,29 @@
     - name: "Pennsylvania"
       cities:
         - { name: "Pittsburgh", page: pittsburgh, lat: 40.4406, lng: -79.9959 }
+    - name: "Hawaiʻi"
+      cities:
+        - { name: "Kailua-Kona", lat: 19.6400, lng: -155.9969 }
+        - { name: "Honolulu", lat: 21.3069, lng: -157.8583 }
+    - name: "Massachusetts"
+      cities:
+        - { name: "Boston", lat: 42.3601, lng: -71.0589 }
+    - name: "Nevada"
+      cities:
+        - { name: "Las Vegas", lat: 36.1699, lng: -115.1398 }
+    - name: "California / Nevada"
+      cities:
+        - { name: "Lake Tahoe", lat: 39.0968, lng: -120.0324 }
+    - name: "Arizona"
+      cities:
+        - { name: "Page (Antelope Canyon)", lat: 36.9147, lng: -111.4558 }
+  parks:
+    - { name: "Yosemite National Park", state: "California", lat: 37.7456, lng: -119.5936 }
+    - { name: "Pinnacles National Park", state: "California", lat: 36.4906, lng: -121.1825 }
+    - { name: "Indiana Dunes National Park", state: "Indiana", lat: 41.6533, lng: -87.1088 }
+    - { name: "Hawaiʻi Volcanoes National Park", state: "Hawaiʻi", lat: 19.4194, lng: -155.2885 }
+    - { name: "Zion National Park", state: "Utah", lat: 37.2982, lng: -113.0263 }
+    - { name: "Grand Canyon National Park", state: "Arizona", lat: 36.0579, lng: -112.1431 }
 
 - country: "Canada"
   flag: "🇨🇦"
@@ -36,6 +63,7 @@
   flag: "🇨🇳"
   regions:
     - name: "Municipalities 直辖市"
+      hide_label: true
       cities:
         - { name: "Beijing 北京", page: beijing, lat: 39.9042, lng: 116.4074 }
         - { name: "Tianjin 天津", page: tianjin, lat: 39.3434, lng: 117.3616 }
@@ -46,7 +74,18 @@
         - { name: "Xinxiang 新乡", page: xinxiang, lat: 35.3030, lng: 113.9268 }
         - { name: "Zhengzhou 郑州", lat: 34.7466, lng: 113.6253 }
         - { name: "Kaifeng 开封", page: kaifeng, lat: 34.7972, lng: 114.3076 }
-        - { name: "Luoyang 洛阳", lat: 34.6197, lng: 112.4540 }
+    - name: "Guangdong 广东"
+      cities:
+        - { name: "Shenzhen 深圳", lat: 22.5431, lng: 114.0579 }
+    - name: "Jiangxi 江西"
+      cities:
+        - { name: "Nanchang 南昌", lat: 28.6820, lng: 115.8579 }
+    - name: "Hubei 湖北"
+      cities:
+        - { name: "Wuhan 武汉", lat: 30.5928, lng: 114.3055 }
+    - name: "Hunan 湖南"
+      cities:
+        - { name: "Changsha 长沙", lat: 28.2282, lng: 112.9388 }
     - name: "Hebei 河北"
       cities:
         - { name: "Qinhuangdao 秦皇岛", page: qinhuangdao, lat: 39.9354, lng: 119.6005 }
@@ -75,6 +114,7 @@
       cities:
         - { name: "Ulanqab 乌兰察布", lat: 41.0341, lng: 113.1146 }
     - name: "SAR 特别行政区"
+      hide_label: true
       cities:
         - { name: "Hong Kong 香港", lat: 22.3193, lng: 114.1694 }
         - { name: "Macau 澳门", lat: 22.1987, lng: 113.5439 }
