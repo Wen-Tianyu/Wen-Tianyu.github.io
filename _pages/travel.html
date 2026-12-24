@@ -68,7 +68,7 @@ redirect_from:
     var bounds = [];
     document.querySelectorAll('.travel-card').forEach(function (card) {
       var p = {
-        name: card.querySelector('.travel-card__title').textContent,
+        name: card.dataset.name,
         lat: Number(card.dataset.lat), lng: Number(card.dataset.lng),
         url: card.href, park: card.classList.contains('travel-card--park')
       };
